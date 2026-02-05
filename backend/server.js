@@ -1,24 +1,67 @@
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
+const bodyParser = require("body-parser");
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+const PORT = process.env.PORT || 3000;
 
-// IMPORT ROUTES
-const starsRoute = require("./routes/stars");
+// Middleware
+app.use(cors());
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+
+// Import routes
 const rewardsRoute = require("./routes/rewards");
+const starsRoute = require("./routes/stars");
 const streakRoute = require("./routes/streak");
 
-app.use("/api/stars", starsRoute);
+// Use routes
 app.use("/api/rewards", rewardsRoute);
+app.use("/api/stars", starsRoute);
 app.use("/api/streak", streakRoute);
 
+// Root route
 app.get("/", (req, res) => {
-  res.send({ message: "Backend is running successfully!" });
+  res.json({
+    message: "Welcome to Learn Shapes API - Autism-Friendly Learning App",
+    status: "Server is running",
+    endpoints: {
+      rewards: "/api/rewards",
+      stars: "/api/stars",
+      streak: "/api/streak"
+    }
+  });
 });
 
-// Server
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
+// Health check route
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "OK", timestamp: new Date().toISOString() });
+});
+
+// 404 handler
+app.use((req, res) => {
+  res.status(404).json({
+    error: "Route not found",
+    message: `Cannot ${req.method} ${req.url}`
+  });
+});
+
+// Error handler
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({
+    error: "Internal Server Error",
+    message: err.message
+  });
+});
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`🚀 Learn Shapes Backend Server running on http://localhost:${PORT}`);
+  console.log(`📊 API endpoints available at:`);
+  console.log(`   - http://localhost:${PORT}/api/rewards`);
+  console.log(`   - http://localhost:${PORT}/api/stars`);
+  console.log(`   - http://localhost:${PORT}/api/streak`);
+});
+
+module.exports = app;

@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Home, BookOpen, Gamepad2, Trophy } from "lucide-react";
+import { Home, BookOpen, Gamepad2, Trophy, TrendingUp } from "lucide-react";
 
 const Navigation = () => {
   const location = useLocation();
@@ -10,6 +10,7 @@ const Navigation = () => {
     { path: "/learn", label: "Learn", icon: BookOpen, color: "bg-shape-green" },
     { path: "/game", label: "Play", icon: Gamepad2, color: "bg-shape-orange" },
     { path: "/rewards", label: "Stars", icon: Trophy, color: "bg-shape-yellow" },
+    { path: "/progress", label: "Progress", icon: TrendingUp, color: "bg-shape-purple" },
   ];
 
   return (
@@ -19,7 +20,7 @@ const Navigation = () => {
       animate={{ y: 0 }}
       transition={{ type: "spring", stiffness: 100, damping: 20 }}
     >
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <div className="bg-card/90 backdrop-blur-md rounded-full px-6 py-3 shadow-card flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <motion.div
