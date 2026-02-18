@@ -1,67 +1,67 @@
+/**
+ * server.js — Shape Fun! + Factorial Learning Backend
+ * 
+ * Demonstrates four types of Node.js APIs:
+ * 1. Synchronous API   — readFileSync, computeFactorialSync
+ * 2. Callback API      — fs.readFile with callback
+ * 3. Promise-based API — async/await with fs.promises
+ * 4. Streaming API     — fs.createReadStream for file streaming
+ */
+
 const express = require("express");
 const cors = require("cors");
-const bodyParser = require("body-parser");
+const path = require("path");
+const fs = require("fs");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middleware
+// ─── Middleware ──────────────────────────────────────────────
 app.use(cors());
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Import routes
-const rewardsRoute = require("./routes/rewards");
-const starsRoute = require("./routes/stars");
-const streakRoute = require("./routes/streak");
+// ─── Routes ──────────────────────────────────────────────────
+const rewardsRouter = require("./routes/rewards");
+const starsRouter = require("./routes/stars");
+const streakRouter = require("./routes/streak");
+const factorialRouter = require("./routes/factorial");
 
-// Use routes
-app.use("/api/rewards", rewardsRoute);
-app.use("/api/stars", starsRoute);
-app.use("/api/streak", streakRoute);
+app.use("/api/rewards", rewardsRouter);
+app.use("/api/stars", starsRouter);
+app.use("/api/streak", streakRouter);
+app.use("/api/factorial", factorialRouter);
 
-// Root route
+// ─── Root ────────────────────────────────────────────────────
 app.get("/", (req, res) => {
   res.json({
-    message: "Welcome to Learn Shapes API - Autism-Friendly Learning App",
-    status: "Server is running",
+    message: "Shape Fun! + Factorial Learning API",
     endpoints: {
       rewards: "/api/rewards",
       stars: "/api/stars",
-      streak: "/api/streak"
+      streak: "/api/streak",
+      factorial: {
+        sync:    "/api/factorial/sync/:n",
+        callback:"/api/factorial/callback/:n",
+        promise: "/api/factorial/promise/:n",
+        stream:  "/api/factorial/stream/:n",
+        history: "/api/factorial/history",
+        leaderboard: "/api/factorial/leaderboard"
+      }
     }
   });
 });
 
-// Health check route
-app.get("/health", (req, res) => {
-  res.status(200).json({ status: "OK", timestamp: new Date().toISOString() });
-});
-
-// 404 handler
-app.use((req, res) => {
-  res.status(404).json({
-    error: "Route not found",
-    message: `Cannot ${req.method} ${req.url}`
-  });
-});
-
-// Error handler
-app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({
-    error: "Internal Server Error",
-    message: err.message
-  });
-});
-
-// Start server
+// ─── Start server ────────────────────────────────────────────
 app.listen(PORT, () => {
-  console.log(`🚀 Learn Shapes Backend Server running on http://localhost:${PORT}`);
-  console.log(`📊 API endpoints available at:`);
-  console.log(`   - http://localhost:${PORT}/api/rewards`);
-  console.log(`   - http://localhost:${PORT}/api/stars`);
-  console.log(`   - http://localhost:${PORT}/api/streak`);
+  console.log(`\n🚀 Shape Fun! API running on http://localhost:${PORT}`);
+  console.log(`\nAPI endpoints available at:`);
+  console.log(`  - http://localhost:${PORT}/api/rewards`);
+  console.log(`  - http://localhost:${PORT}/api/stars`);
+  console.log(`  - http://localhost:${PORT}/api/streak`);
+  console.log(`  - http://localhost:${PORT}/api/factorial/sync/5`);
+  console.log(`  - http://localhost:${PORT}/api/factorial/promise/5`);
+  console.log(`  - http://localhost:${PORT}/api/factorial/stream/5\n`);
 });
 
 module.exports = app;

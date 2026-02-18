@@ -1,7 +1,7 @@
- import { useState } from "react";
+import { useState } from "react";
  import { motion, AnimatePresence } from "framer-motion";
  import { Volume2, ChevronLeft, ChevronRight } from "lucide-react";
- import Navigation from "../components/layout/Navigation";
+ import ShapeNavigation from "../components/layout/ShapeNavigation";
  import FloatingShapes from "../components/layout/FloatingShapes";
  import ShapeSVG from "../components/shapes/ShapeSVG";
  
@@ -134,7 +134,7 @@
    return (
      <div className="min-h-screen gradient-sky relative overflow-hidden">
        <FloatingShapes />
-       <Navigation />
+       <ShapeNavigation />
        
        <main className="relative z-10 pt-28 pb-12 px-4">
          <div className="max-w-4xl mx-auto">

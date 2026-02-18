@@ -31,7 +31,7 @@ const Navigation = () => {
               <span className="text-xl">🔷</span>
             </motion.div>
             <span className="font-bubble text-2xl text-foreground hidden sm:block">
-              Shape Fun!
+              Shape Studio!
             </span>
           </Link>
 

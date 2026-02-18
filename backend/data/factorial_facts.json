@@ -1,0 +1,50 @@
+{
+  "title": "Factorial Fun Facts",
+  "facts": [
+    {
+      "n": 0,
+      "value": 1,
+      "fact": "0! = 1 — the empty product rule!"
+    },
+    {
+      "n": 1,
+      "value": 1,
+      "fact": "1! = 1 — only one way to arrange 1 item!"
+    },
+    {
+      "n": 2,
+      "value": 2,
+      "fact": "2! = 2 — AB or BA, two arrangements!"
+    },
+    {
+      "n": 3,
+      "value": 6,
+      "fact": "3! = 6 — like 6 ways to arrange RGB colours!"
+    },
+    {
+      "n": 4,
+      "value": 24,
+      "fact": "4! = 24 — a day has 24 hours, and 4! = 24!"
+    },
+    {
+      "n": 5,
+      "value": 120,
+      "fact": "5! = 120 — 5 fingers, 120 handshake orderings!"
+    },
+    {
+      "n": 6,
+      "value": 720,
+      "fact": "6! = 720 — more ways than minutes in half a day!"
+    },
+    {
+      "n": 7,
+      "value": 5040,
+      "fact": "7! = 5040 — Plato said 5040 was the ideal city size!"
+    },
+    {
+      "n": 10,
+      "value": 3628800,
+      "fact": "10! = 3,628,800 — over 3 million arrangements!"
+    }
+  ]
+}

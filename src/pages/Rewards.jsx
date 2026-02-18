@@ -1,9 +1,9 @@
- import { useState } from "react";
+import { useState } from "react";
  import { motion } from "framer-motion";
  import { Star, Trophy, Sparkles } from "lucide-react";
  import confetti from "canvas-confetti";
- import Navigation from "../components/layout/Navigation";
- import FloatingShapes from "../components/layout/FloatingShapes";
+ import ShapeNavigation from "../../src/components/layout/ShapeNavigation";
+ import FloatingShapes from "../../src/components/layout/FloatingShapes";
  
  const Rewards = () => {
    const [totalStars] = useState(() => {
@@ -96,7 +96,7 @@
    return (
      <div className="min-h-screen gradient-sky relative overflow-hidden">
        <FloatingShapes />
-       <Navigation />
+       <ShapeNavigation />
        
        <main className="relative z-10 pt-28 pb-12 px-4">
          <div className="max-w-4xl mx-auto">

@@ -1,431 +1,224 @@
-# Learn Shapes – Autism-Friendly React Application
+# SpectrumLearn 🌟
 
-**Learn Shapes** is an interactive, child-friendly web application designed especially for autistic children to help them learn basic shapes in a fun, comforting, and engaging manner. It includes animations, soft colors, rewards, simple navigation, and learning games — making it easy and enjoyable for kids with sensory needs.
+> Interactive Learning Portal for Children with Autism Spectrum Disorder (ASD)
 
----
-
-## ⭐ Features
-
-### 🎨 Shape Learning Pages
-- Each shape has its own animated page
-- Bright visuals with smooth transitions
-- Large UI elements for easy interaction
-- Optional audio pronunciation for shapes
-- 10 different shapes: Circle, Square, Triangle, Rectangle, Star, Heart, Diamond, Oval, Pentagon, Hexagon
-
-### 🧩 Shape Matching Game
-- Simple click-to-select interaction
-- Builds pattern recognition and memory
-- Provides stars as rewards for correct answers
-- Real-time feedback with animations
-- Streak tracking for continuous learning
-
-### 📊 Progress Tracker (NEW!)
-- Set weekly learning goals
-- Track milestones and achievements
-- Monitor learning statistics
-- Priority levels and difficulty ratings
-- Target dates and estimated time tracking
-
-### 🎈 Kids-Friendly User Interface
-- Clean layout, minimal text
-- Big colorful buttons
-- Gentle background animations with floating shapes
-- Predictable navigation flow
-- Celebration confetti for achievements
-
-### 👦 Autism-Friendly Considerations
-- Low sensory overload design
-- Repeated patterns to support memory
-- Positive reinforcement (stars, badges)
-- No time pressure, reducing stress
-- Consistent color coding and navigation
+SpectrumLearn is a full-stack educational web application featuring **Shape Studio** (geometry learning) and **Factorial Lab** (mathematics 0!-10!). Designed specifically for autistic children with visual-first learning, self-paced progression, and evidence-based autism education principles.
 
 ---
 
-## 🏗️ Technology Stack
+## 🚀 Quick Start
 
-### Frontend
-- **ReactJS** (with Vite)
-- **JavaScript/JSX**
-- **React Router** (for navigation)
-- **TailwindCSS** (styling)
-- **ShadCN UI** components
-- **Framer Motion** (animations)
-- **Lucide React** (icons)
-- **Canvas Confetti** (celebration effects)
+```bash
+# Install dependencies
+npm install
 
-### Backend
-- **Node.js**
-- **Express.js**
-- Routes for rewards, stars, streak tracking
+# Start frontend (http://localhost:8080)
+npm run dev
 
-### Storage
-- **LocalStorage** for persisting:
-  - Weekly goals
-  - Milestones
-  - Learning statistics
-  - Star count
-
----
-
-## 📱 Responsiveness
-
-The application is **fully responsive** across:
-- 📱 Mobile phones
-- 📱 Tablets
-- 💻 Desktops
-
-**Responsive methods used:**
-- CSS Grid & Flexbox
-- Tailwind responsive utilities (`sm:`, `md:`, `lg:`)
-- Scalable UI components
-- Breakpoints for small/medium/large devices
-
----
-
-## 🔁 Workflow of the Application
-
-### 1. **Home Page**
-Kids choose between:
-- 📚 Learn Shapes
-- 🎮 Play Game
-- ⭐ View Rewards
-- 📊 Track Progress
-
-### 2. **Shapes Learning**
-- Displays shapes like circle, triangle, square, etc.
-- Animations highlight each shape
-- Interactive navigation (next/previous)
-- Optional sound: "This is a circle!"
-- Shape thumbnails for quick selection
-
-### 3. **Shape Game**
-- Child matches shapes to their names
-- Every correct attempt gives a star
-- Streak counter for motivation
-- Score tracking
-- Encouraging audio feedback
-
-### 4. **Rewards System**
-- Stars are collected in a rewards screen
-- Achievement badges unlock at milestones
-- Visual progress indicators
-- Motivates children to repeat activities
-
-### 5. **Progress Tracker** ⭐ NEW
-- Add weekly learning goals
-- Set priority levels and difficulty
-- Track completion percentage
-- Monitor learning milestones
-- View weekly statistics
-
-### 6. **Not Found Page**
-- Friendly 404 page for incorrect navigation
+# Start backend (http://localhost:3000)
+cd backend
+npm install
+npm start
+```
 
 ---
 
 ## 📁 Project Structure
 
 ```
-LEARN-SHAPES/
-├── backend/                    # Express Server (Node.js)
-│   ├── controllers/            # Request handling
+learn-shapes/
+├── backend/
+│   ├── controllers/
 │   │   └── rewardsController.js
-│   ├── routes/                 # API Endpoints
+│   ├── routes/
+│   │   ├── factorial.js       # 4 API paradigms (sync/callback/promise/stream)
 │   │   ├── rewards.js
 │   │   ├── stars.js
-│   │   └── streak.js
-│   ├── package.json            # Backend dependencies
-│   └── server.js               # Backend entry point
-│
-├── public/                     # Static assets
-│   └── vite.svg
-│
-├── src/                        # Frontend (React + JavaScript)
+│   │   └── streak.js          # Day-based streak tracking
+│   ├── data/
+│   ├── node_modules/
+│   ├── package.json
+│   └── server.js
+├── src/
 │   ├── components/
 │   │   ├── layout/
-│   │   │   ├── Navigation.jsx      # Main navigation bar
-│   │   │   └── FloatingShapes.jsx  # Background animations
+│   │   │   ├── FloatingShapes.jsx
+│   │   │   ├── MathNavigation.jsx      # Factorial Lab navigation
+│   │   │   ├── ShapeNavigation.jsx     # Shape Studio navigation
+│   │   │   └── Navigation.jsx
 │   │   ├── shapes/
-│   │   │   └── ShapeSVG.jsx        # Reusable shape component
-│   │   └── ui/                     # ShadCN UI components
-│   │
-│   ├── hooks/                  # Custom hooks
-│   │   ├── use-mobile.jsx
-│   │   └── use-toast.js
-│   │
-│   ├── lib/                    # Utility functions
-│   │   └── utils.js
-│   │
-│   ├── pages/                  # App views
-│   │   ├── Index.jsx               # Home page
-│   │   ├── LearnShapes.jsx         # Shape learning page
-│   │   ├── ShapeGame.jsx           # Shape matching game
-│   │   ├── Rewards.jsx             # Rewards & achievements
-│   │   ├── ProgressTracker.jsx     # NEW: Goals & milestones (Class Component)
-│   │   └── NotFound.jsx            # 404 page
-│   │
-│   ├── App.css                 # Main application styles
-│   ├── App.jsx                 # Routing and global state
-│   ├── index.css               # Global base styles (Tailwind)
-│   └── main.jsx                # React entry point
-│
-├── .gitignore                  # Files to ignore in Git
-├── components.json             # UI component configuration
-├── eslint.config.js            # Linting configuration
-├── index.html                  # Frontend entry HTML
-├── package.json                # Root dependencies and scripts
-├── postcss.config.js           # CSS processing configuration
-├── README.md                   # Project documentation
-├── tailwind.config.ts          # Tailwind CSS configuration
-├── tsconfig.json               # TypeScript configuration
-└── vite.config.ts              # Vite build settings
+│   │   │   └── ShapeSVG.jsx
+│   │   └── ui/                         # shadcn/ui components
+│   ├── pages/
+│   │   ├── FactorialGame.jsx           # MCQ + fill-blank game
+│   │   ├── FactorialLanding.jsx        # Factorial Lab home
+│   │   ├── FactorialVisualise.jsx      # 3 visualisation modes
+│   │   ├── LearnFactorial.jsx          # 11 lessons (0! to 10!)
+│   │   ├── LearnShapes.jsx
+│   │   ├── NotFound.jsx
+│   │   ├── PortalHome.jsx              # Main portal selector (/)
+│   │   ├── ProductDescription.jsx      # About page
+│   │   ├── ProgressTracker.jsx
+│   │   ├── Rewards.jsx
+│   │   ├── ShapeGame.jsx
+│   │   └── ShapeHome.jsx
+│   ├── hooks/
+│   ├── lib/
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── public/
+├── package.json
+└── README.md
 ```
 
 ---
 
-## 🗂️ List of Important Files & Their Purpose
+## ✨ Features
 
-| File / Folder | Purpose |
-|--------------|---------|
-| `index.html` | Main HTML template |
-| `/src/App.jsx` | App routes + main layout |
-| `/src/main.jsx` | App entry point |
-| `/src/pages/Index.jsx` | Home page with feature cards |
-| `/src/pages/LearnShapes.jsx` | Interactive shape learning with carousel |
-| `/src/pages/ShapeGame.jsx` | Shape matching game with scoring |
-| `/src/pages/Rewards.jsx` | Star collection and achievements |
-| `/src/pages/ProgressTracker.jsx` | **CLASS COMPONENT** - Weekly goals & milestones tracker |
-| `/src/pages/NotFound.jsx` | Friendly 404 error page |
-| `/src/components/layout/Navigation.jsx` | Top navigation bar with 5 sections |
-| `/src/components/layout/FloatingShapes.jsx` | Animated background shapes |
-| `/src/components/shapes/ShapeSVG.jsx` | Reusable SVG shape component |
-| `/src/components/ui/` | ShadCN UI library components |
-| `/src/index.css` | Custom design system with kid-friendly colors |
-| `/backend/server.js` | Node.js Express server |
-| `/backend/routes/` | API endpoints for rewards system |
+### Shape Studio 🔷
+- Animated shape lessons (Circle, Square, Triangle, Star, Heart, etc.)
+- Interactive matching game with instant feedback
+- Star rewards and progress tracking
 
----
+### Factorial Lab 🔢
+- **11 Lessons**: Complete 0! through 10! curriculum
+- **3 Game Levels**: Easy (0!-5!), Medium (0!-7!), Hard (0!-10!)
+- **3 Visualisation Modes**:
+  - Step-by-step animation (800ms pacing)
+  - Bar chart growth (with K/M notation)
+  - Arrangement grid (permutations)
+- **Day-Based Streak**: Real calendar tracking with reset on missed days
 
-## 🧩 React Component Types Demonstrated
-
-### ✅ **Function Components**
-- `Index.jsx` - Home page
-- `LearnShapes.jsx` - Shape carousel
-- `ShapeGame.jsx` - Game logic with hooks
-- `Rewards.jsx` - Achievement display
-- `ShapeSVG.jsx` - Reusable shape renderer
-- `Navigation.jsx` - Navigation bar
-- `FloatingShapes.jsx` - Background animations
-
-### ✅ **Class Component** 
-- `ProgressTracker.jsx` - **Full class component** with:
-  - Constructor and state initialization
-  - Lifecycle methods (`componentDidMount`, `componentDidUpdate`, `componentWillUnmount`)
-  - Event handlers and methods
-  - Form handling with multiple input types
-  - LocalStorage integration
-
-### ✅ **Stateless Components**
-- `ShapeSVG.jsx` - Pure presentational component
-- `FloatingShapes.jsx` - No internal state
-- `NotFound.jsx` - Simple display component
-
-### ✅ **State Management**
-- **Hooks-based** - `useState`, `useEffect`, `useCallback` in function components
-- **Class-based** - `this.state` and `this.setState()` in ProgressTracker
-
-### ✅ **Event Handlers**
-- Form submissions
-- Button clicks
-- Input changes
-- Checkbox toggles
-- Touch/tap interactions
+### Autism-Focused Design ♿
+- ✅ Visual-first learning with colour-coded animations
+- ✅ Self-paced (no timers, child controls speed)
+- ✅ Predictable structure (identical lesson layouts)
+- ✅ Multi-sensory (visual + Text-to-Speech audio)
+- ✅ Large touch targets (44×44px minimum)
+- ✅ Calm aesthetic (soft gradients, rounded corners)
 
 ---
 
-## 🎨 Design System
+## 🛠️ Tech Stack
 
-### Color Palette (Kid-Friendly)
-```css
-/* Shape Colors */
---shape-red: hsl(0 85% 60%)
---shape-orange: hsl(25 100% 55%)
---shape-yellow: hsl(45 100% 55%)
---shape-green: hsl(140 70% 45%)
---shape-blue: hsl(210 100% 55%)
---shape-purple: hsl(280 70% 60%)
---shape-pink: hsl(330 80% 65%)
---shape-teal: hsl(175 70% 45%)
+**Frontend**: React 18, React Router v6, Framer Motion, TailwindCSS, shadcn/ui, Lucide Icons, Canvas Confetti, Web Speech API  
+**Backend**: Node.js, Express.js, CORS  
+**Dev Tools**: Vite, ESLint
+
+---
+
+## 🎮 Routes
+
+### Main Portals
+- `/` — Portal selector
+- `/shape` — Shape Studio home
+- `/factorial` — Factorial Lab home
+- `/about` — Product description
+
+### Shape Studio Routes
+- `/learn` — Shape lessons
+- `/game` — Shape matching game
+- `/rewards` — Star rewards
+- `/progress` — Progress tracker
+
+### Factorial Lab Routes
+- `/factorial/learn` — 11 factorial lessons
+- `/factorial/game` — Factorial game (MCQ + fill-blank)
+- `/factorial/visualise` — Visualisation modes
+
+---
+
+## 🔌 API Endpoints
+
+**Base URL**: `http://localhost:3000/api`
+
+### Factorial
+```http
+GET /factorial/sync/:n        # Synchronous
+GET /factorial/callback/:n    # Callback pattern
+GET /factorial/promise/:n     # Promise-based
+GET /factorial/stream/:n      # NDJSON streaming (150ms chunks)
 ```
 
-### Typography
-- **Headings**: Bubblegum Sans (playful, rounded)
-- **Body Text**: Nunito (clear, easy to read)
-
-### Animations
-- Floating shapes in background
-- Bounce-in effects for elements
-- Wiggle animations for feedback
-- Pulse glow for interactive elements
-- Confetti celebrations
+### Streak
+```http
+GET  /streak/status           # Current streak info
+POST /streak/checkin          # Daily checkin (increments or resets)
+POST /streak/reset            # Manual reset
+```
 
 ---
 
-## 🚀 How to Run the Project
+## 🎨 Design Principles
+
+**Visual-First**: Every concept starts with animation before text  
+**Working Memory Support**: Step-by-step reveals (one number at a time)  
+**Sensory Regulation**: 800ms pacing, calm colours, no sudden movements  
+**Predictable Structure**: Consistent layouts reduce navigation overhead  
+**Immediate Reinforcement**: Confetti, stars, TTS praise (ABA principles)  
+**Self-Regulation**: "Show Tip" and "Show Steps" toggles give child control
+
+---
+
+## 📦 Installation Details
 
 ### Prerequisites
-- Node.js (v14 or higher)
-- npm or yarn
+- Node.js 18+ 
+- npm 9+
 
-### Frontend Setup
+### Environment Variables
+Create `backend/.env`:
+```env
+PORT=3000
+NODE_ENV=development
+```
 
+### Build for Production
 ```bash
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
-
-# Build for production
 npm run build
-
-# Preview production build
-npm run preview
-```
-
-The app will run on `http://localhost:5173/`
-
-### Backend Setup
-
-```bash
-# Navigate to backend folder
-cd backend
-
-# Install dependencies
-npm install
-
-# Start the server
-npm start
-```
-
-The backend will run on `http://localhost:3000/`
-
----
-
-## 📋 Available Routes
-
-| Route | Component | Description |
-|-------|-----------|-------------|
-| `/` | Index | Home page with feature cards |
-| `/learn` | LearnShapes | Interactive shape learning |
-| `/game` | ShapeGame | Shape matching game |
-| `/rewards` | Rewards | Star collection & achievements |
-| `/progress` | ProgressTracker | Weekly goals & milestones |
-| `/*` | NotFound | 404 error page |
-
----
-
-## 🎯 Key Features of Progress Tracker (Class Component)
-
-### Form Input Types
-1. **Text Input** - Goal description
-2. **Select Dropdown** - Category, Priority, Estimated Time
-3. **Date Picker** - Target date
-4. **Range Slider** - Difficulty rating (1-5)
-5. **Textarea** - Additional notes
-
-### Form Features
-- ✅ Form validation
-- ✅ Multiple input types
-- ✅ Dynamic state management
-- ✅ LocalStorage persistence
-- ✅ Success feedback
-- ✅ Goal completion tracking
-- ✅ Progress percentage calculation
-
-### Class Component Concepts
-- **Constructor** - State initialization and method binding
-- **Lifecycle Methods**:
-  - `componentDidMount()` - Load saved data
-  - `componentDidUpdate()` - Auto-save changes
-  - `componentWillUnmount()` - Cleanup
-- **Event Handlers** - Form submission, input changes, deletions
-- **State Management** - `this.state` and `this.setState()`
-- **Render Method** - Returns JSX
-
----
-
-## 🔧 API Endpoints (Backend)
-
-### Rewards Routes
-```javascript
-GET  /api/rewards/stars    // Get total stars
-POST /api/rewards/add      // Add a star
-```
-
-### Stars Routes
-```javascript
-GET  /api/stars/           // Get star count
-POST /api/stars/add        // Increment stars
-```
-
-### Streak Routes
-```javascript
-GET  /api/streak/          // Get current streak
-POST /api/streak/increment // Increment daily streak
 ```
 
 ---
 
-## 🎮 Game Mechanics
+## 🧩 Key Components
 
-### Shape Game Rules
-1. A target shape is displayed at the top
-2. Choose the correct shape from 4 options
-3. Correct answer: +10 points, +1 star, streak continues
-4. Wrong answer: Streak resets, encouragement message
-5. New question loads automatically after correct answer
+### Navigation
+- **ShapeNavigation**: Blue theme, shape links, "Factorial Lab" switcher
+- **MathNavigation**: Purple theme, maths links, "Shape Studio" switcher
 
-### Reward System
-- **Stars**: Earned for each correct answer
-- **Achievements**: Unlock at milestones (1, 5, 10, 20, 50, 100 stars)
-- **Streaks**: Track consecutive correct answers
-- **Visual Feedback**: Confetti, animations, sound effects
-
----
-
-## 🌟 Accessibility Features
-
-### For Autistic Children
-- **Predictable Layout** - Consistent navigation
-- **Visual Clarity** - High contrast, large buttons
-- **Gentle Animations** - Not overwhelming
-- **Audio Feedback** - Optional sound support
-- **No Time Pressure** - Learn at their own pace
-- **Positive Reinforcement** - Stars and celebrations
-- **Repetition** - Familiar patterns and structure
+### Algorithms
+- **Iterative Factorial**: O(n) time, O(1) space
+- **Distractor Generation**: Magnitude-scaled wrong answers for MCQ
+- **Day-Based Streak**: YYYY-MM-DD comparison with gap detection
+- **Streaming**: 150ms NDJSON chunks aligned to frontend animation
 
 ---
 
 ## 🤝 Contributing
 
-This project can be improved with:
-- [ ] More shapes (hexagon, octagon, etc.)
-- [ ] Better animations and transitions
-- [ ] More mini-games (coloring, sorting)
-- [ ] Voice instructions and narration
-- [ ] Improved rewards system (badges, certificates)
-- [ ] Parent dashboard with analytics
-- [ ] Multi-language support
-- [ ] Offline mode support
+1. Fork the repository
+2. Create feature branch: `git checkout -b feature/amazing-feature`
+3. Commit changes: `git commit -m 'Add amazing feature'`
+4. Push to branch: `git push origin feature/amazing-feature`
+5. Open Pull Request
+
+**Guidelines**: Follow ESLint config, maintain WCAG 2.1 AA standards, keep 44×44px minimum touch targets.
 
 ---
 
-## 📝 License
+## 📄 License
 
-This project is created for educational purposes.
+MIT License - See LICENSE file for details.
+
+---
+
+## 🙏 Acknowledgments
+
+**Research-Informed Design**: Stanford HCIL Autism & Technology Lab, MIT Media Lab Personal Robots Group, UCSB Koegel Autism Center, Yale Child Study Center, Carnegie Mellon HCII
+
+**Similar Products**: Khan Academy Kids, ST Math, Todo Math, Prodigy Math
 
 ---
 
@@ -434,23 +227,14 @@ This project is created for educational purposes.
 **Name**: GEETHIKA G NAIR  
 **Roll No**: CB.SC.U4CSE23616  
 **Course**: Full Stack Frameworks – Lab Evaluation  
-**Project**: Learn Shapes – Autism-Friendly Application  
+**Project**: SpectrumLearn 
 
 ---
 
-## 🙏 Acknowledgments
+<div align="center">
 
-- Designed with love for children with autism
-- Built using modern React best practices
-- Inspired by inclusive education principles
-- Special thanks to the open-source community
+**Built with 💜 for children with Autism Spectrum Disorder**
 
----
+[Report Bug](https://github.com/geethikagnair/SpectrumLearn-ASD-Portal/issues) · [Request Feature](https://github.com/geethikagnair/SpectrumLearn-ASD-Portal/issues)
 
-## 📞 Support
-
-For questions or suggestions, please create an issue in the repository.
-
----
-
-**Made with ❤️ for children learning shapes!** 🔷🔺⭐
+</div>

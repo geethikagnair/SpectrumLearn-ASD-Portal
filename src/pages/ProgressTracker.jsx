@@ -1,7 +1,7 @@
 import { Component } from "react";
 import { motion } from "framer-motion";
 import { Target, TrendingUp, Calendar, CheckCircle, Award, Plus, Trash2 } from "lucide-react";
-import Navigation from "../components/layout/Navigation";
+import ShapeNavigation from "../components/layout/ShapeNavigation";
 import FloatingShapes from "../components/layout/FloatingShapes";
 import confetti from "canvas-confetti";
 
@@ -255,7 +255,7 @@ class ProgressTracker extends Component {
     return (
       <div className="min-h-screen gradient-sky relative overflow-hidden">
         <FloatingShapes />
-        <Navigation />
+        <ShapeNavigation />
         
         <main className="relative z-10 pt-28 pb-12 px-4">
           <div className="max-w-6xl mx-auto">
